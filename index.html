@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SunHealth - Monitoramento Solar</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" onclick="navegarPara('home')" class="logo">☀️ Sun<span>Health</span></a>
+            <nav>
+                <ul id="menu-links">
+                    <li><a href="#" onclick="navegarPara('home')">Início</a></li>
+                    <li><a href="#" onclick="navegarPara('informacoes')">Informações</a></li>
+                    <li><a href="#" onclick="navegarPara('sobre')">Sobre</a></li>
+                    </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="tela-home" class="tela active">
+            <div class="card hero">
+                <div>
+                    <h1>Cuide da sua exposição ao Sol.</h1>
+                    <p>Monitore sua exposição solar, compreenda os riscos da radiação UV e adote hábitos mais seguros no dia a dia.</p>
+                    <button class="btn-primary" onclick="navegarPara('cadastro')">Começar Monitoramento</button>
+                </div>
+                <div class="hero-icon">☀️🛡️</div>
+            </div>
+
+            <h2 style="margin-top: 2rem;">Por que monitorar a exposição solar?</h2>
+            <p style="margin-top: 0.5rem;">A exposição solar possui benefícios essenciais, como contribuir para a síntese de Vitamina D, mas a exposição excessiva sem proteção pode aumentar os riscos à saúde.</p>
+
+            <div class="grid" style="margin-top: 1.5rem;">
+                <div class="card">
+                    <h3>☀️ Vitamina D</h3>
+                    <p>Auxilia na absorção do cálcio e no fortalecimento ósseo. Pequenos momentos diários já trazem benefícios.</p>
+                </div>
+                <div class="card">
+                    <h3>🌡️ Radiação UV</h3>
+                    <p>A radiação ultravioleta varia ao longo do dia. Entender seu nível previne desconfortos e lesões na pele.</p>
+                </div>
+                <div class="card">
+                    <h3>🛡️ Prevenção</h3>
+                    <p>Acompanhar seus horários ajuda na adoção de rotinas conscientes de proteção e exposição saudável.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tela-login" class="tela">
+            <div class="card form-box">
+                <h2>Login</h2>
+                <form id="form-login" onsubmit="fazerLogin(event)">
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" id="login-email" required placeholder="seu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" id="login-senha" required placeholder="******">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Entrar</button>
+                    <p style="margin-top: 1rem; text-align: center;">Não tem conta? <a href="#" onclick="navegarPara('cadastro')">Criar uma conta</a></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="tela-cadastro" class="tela">
+            <div class="card form-box">
+                <h2>Criar Conta</h2>
+                <form id="form-cadastro" onsubmit="cadastrarUsuario(event)">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="cad-nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" id="cad-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" id="cad-senha" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Data de Nascimento</label>
+                        <input type="date" id="cad-data" required>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">Aceito os termos de uso do sistema</label>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Cadastrar</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="tela-dashboard" class="tela">
+            <h2>Meu Monitoramento</h2>
+            <p id="boas-vindas-msg">Olá! Acompanhe sua exposição solar de forma simples e consciente.</p>
+
+            <div class="grid" style="margin-top: 1.5rem;">
+                <div class="card">
+                    <h3>Exposição Hoje</h3>
+                    <p class="metric-val" id="dash-hoje">0 min</p>
+                </div>
+                <div class="card">
+                    <h3>Tempo Total</h3>
+                    <p class="metric-val" id="dash-total">0 min</p>
+                </div>
+                <div class="card card-uv">
+                    <h3>Índice UV Atual</h3>
+                    <p class="metric-val" style="color: var(--warning);">6.5</p>
+                    <small>*(Dados de demonstração)</small>
+                </div>
+                <div class="card">
+                    <h3>Estimativa Vitamina D</h3>
+                    <p class="metric-val" id="dash-vit-d" style="color: var(--success); font-size: 1.3rem;">Aguardando registros</p>
+                </div>
+            </div>
+
+            <div id="alerta-box" class="card alerta-card hidden">
+                <h4>⚠️ Alerta de Exposição</h4>
+                <p id="alerta-texto">Você ultrapassou o limite recomendado de exposição hoje. Lembre-se de buscar sombra e usar protetor solar.</p>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3>Registros de Exposição (Minutos)</h3>
+                <canvas id="graficoExposicao" style="max-height: 280px;"></canvas>
+            </div>
+        </section>
+
+        <section id="tela-registro" class="tela">
+            <div class="card form-box">
+                <h2>Registrar Exposição Solar</h2>
+                <form id="form-registro" onsubmit="salvarExposicao(event)">
+                    <div class="form-group">
+                        <label>Data</label>
+                        <input type="date" id="reg-data" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horário de Início</label>
+                        <input type="time" id="reg-inicio" onchange="calcularTempo()" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horário de Término</label>
+                        <input type="time" id="reg-fim" onchange="calcularTempo()" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tempo Estimado (Minutos)</label>
+                        <input type="number" id="reg-tempo" readonly placeholder="Calculado automaticamente">
+                    </div>
+                    <div class="form-group">
+                        <label>Índice UV</label>
+                        <select id="reg-uv">
+                            <option value="2.0">Baixo (0 - 2)</option>
+                            <option value="4.5">Moderado (3 - 5)</option>
+                            <option value="7.0">Alto (6 - 7)</option>
+                            <option value="9.5">Muito Alto (8 - 10)</option>
+                            <option value="11.0">Extremo (11+)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Observações</label>
+                        <textarea id="reg-obs" rows="3" placeholder="Ex: Uso de protetor solar FPS 30..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Salvar Registro</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="tela-historico" class="tela">
+            <h2>Histórico de Exposição</h2>
+            <div class="card" style="margin-top: 1rem; overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Início</th>
+                            <th>Fim</th>
+                            <th>Tempo (min)</th>
+                            <th>Índice UV</th>
+                            <th>Observações</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-historico-corpo">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="tela-informacoes" class="tela">
+            <h2>Informações Educativas</h2>
+            <div class="grid" style="margin-top: 1rem;">
+                <div class="card">
+                    <h3>Benefícios e Vitamina D</h3>
+                    <p>A radiação UVB estimula a produção de Vitamina D na pele, essencial para a saúde dos ossos e do sistema imunológico. Curto período de exposição sem protetor solar costuma ser o bastante.</p>
+                </div>
+                <div class="card">
+                    <h3>Radiação UVA vs UVB</h3>
+                    <p><strong>UVA:</strong> Penetra profundamente, principal responsável pelo envelhecimento precoce da pele.<br><strong>UVB:</strong> Atinge a camada superficial, responsável por queimaduras e vermelhidão.</p>
+                </div>
+                <div class="card">
+                    <h3>Riscos do Excesso</h3>
+                    <p>A exposição excessiva sem proteção pode provocar queimaduras solares, envelhecimento precoce das células da pele e elevação dos riscos de câncer de pele a longo prazo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tela-sobre" class="tela">
+            <div class="card">
+                <h2>Sobre o SunHealth</h2>
+                <p style="margin-top: 0.5rem; line-height: 1.6;">
+                    Este sistema foi desenvolvido como projeto de <strong>Prática Profissional Integrada (PPI)</strong>. O objetivo do SunHealth é unir tecnologia simples à conscientização em saúde preventiva, ajudando o usuário a entender seus hábitos de exposição ao Sol.
+                </p>
+                <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #e2e8f0;">
+                <h3>ODS 3 – Saúde e Bem-Estar</h3>
+                <p style="margin-top: 0.5rem;">O projeto apoia os Objetivos de Desenvolvimento Sustentável da ONU promovendo a prevenção de lesões na pele e a conscientização sobre bem-estar diário.</p>
+                
+                <h3 style="margin-top: 1.5rem;">Referências</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Organização Mundial da Saúde (OMS) - Índice UV Solar Global</li>
+                    <li>INCA (Instituto Nacional de Câncer) - Cuidados com a Pele e Radiação Solar</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>SunHealth</h3>
+                <p>Tecnologia e informação para a promoção da saúde preventiva.</p>
+                <small>Projeto de Prática Profissional Integrada (PPI) - ODS 3</small>
+            </div>
+            <div>
+                <p><strong>Aviso Importante:</strong> Este protótipo tem finalidade estritamente didática e educativa. As estimativas geradas não constituem diagnósticos médicos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
